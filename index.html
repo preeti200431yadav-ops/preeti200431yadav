@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preeti Yadav | UI/UX Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@400;700&display=swap');
+
+        :root {
+            --primary: #000000;
+            --secondary: #6366f1;
+            --bg: #ffffff;
+            --text-main: #1a1a1a;
+            --text-muted: #666666;
+            --glass: rgba(255, 255, 255, 0.7);
+            --btn-depth: #d1d5db;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        .mesh-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                        radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                        radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            background-color: #ffffff;
+            opacity: 0.15;
+            filter: blur(80px);
+        }
+
+        nav {
+            padding: 2rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.5);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: -1px;
+            color: var(--primary);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            margin-left: 2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--secondary); }
+
+        .hero {
+            padding: 8rem 10% 4rem;
+            max-width: 1200px;
+        }
+
+        .hero span {
+            color: var(--secondary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            letter-spacing: -3px;
+            line-height: 1;
+            margin: 1rem 0 2rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        .work-section { padding: 4rem 10%; }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 { font-size: 2.5rem; letter-spacing: -1px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--glass);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 24px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+            border-color: var(--secondary);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: 0.5s;
+        }
+
+        .project-card:hover img { transform: scale(1.05); }
+
+        .project-meta { padding: 1.5rem; }
+        .project-meta h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .project-meta span { color: var(--secondary); font-weight: 600; font-size: 0.8rem; }
+
+        .about {
+            padding: 8rem 10%;
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+            background: #fafafa;
+        }
+
+        .about-img {
+            flex: 1;
+            max-width: 450px;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 32px;
+            box-shadow: 20px 20px 0px var(--secondary);
+        }
+
+        .about-content { flex: 1.5; }
+        .about-content h2 { font-size: 3rem; margin-bottom: 2rem; letter-spacing: -1.5px; }
+        .about-content p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.8; }
+
+        .contact {
+            padding: 8rem 10%;
+            text-align: center;
+        }
+
+        .contact-card {
+            background: var(--primary);
+            color: white;
+            padding: 5rem 2rem;
+            border-radius: 40px;
+        }
+
+        .contact h2 { font-size: 3.5rem; margin-bottom: 2rem; }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            padding: 1rem 2rem;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            position: relative;
+            display: inline-block;
+            transition: all 0.1s ease;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 6px 0 var(--btn-depth);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 var(--btn-depth);
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .contact-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 var(--btn-depth);
+        }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .about { flex-direction: column; text-align: center; }
+            .hero h1 { font-size: 3.5rem; }
+            .contact h2 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mesh-bg"></div>
+
+    <nav>
+        <div class="logo">PREETI YADAV</div>
+        <div class="nav-links">
+            <a href="#work">Projects</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="https://drive.google.com/file/d/1wc8sh7ZDMBvGl5hBD5djp9_WFWiyD1U5/view?usp=sharing" target="_blank">Resume</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <span>Available for Projects</span>
+        <h1>Creating Digital<br>Products with Soul.</h1>
+        <p>I am a UI/UX Designer dedicated to translating complex problems into elegant, intuitive, and user-friendly digital experiences.</p>
+    </header>
+
+    <section class="work-section" id="work">
+        <div class="section-header">
+            <h2>Selected Work</h2>
+        </div>
+        
+        <div class="grid">
+            <a href="https://www.figma.com/design/jLMxXj8ZBhuK8NTHjX1S6f/Untitled?node-id=409-2&t=vHInAi7Up1Upcqxx-1" target="_blank" class="project-card">
+                <div class="img-container">
+                    <img src="https://i.ibb.co/wN672LJQ/Screenshot-3.png" alt="Project 1">
+                </div>
+                <div class="project-meta">
+                    <span>CASE STUDY</span>
+                    <h3>UI/UX Design Concept</h3>
+                </div>
+            </a>
+
+            <a href="https://www.figma.com/proto/jLMxXj8ZBhuK8NTHjX1S6f/Untitled?node-id=108-1767&page-id=103%3A1765&starting-point-node-id=108%3A1767&t=ZCzSPAixGVGRWQhB-1" target="_blank" class="project-card">
+                <div class="img-container">
+                    <img src="https://i.ibb.co/PGyzq0Rx/Screenshot-5.png" alt="Project 2">
+                </div>
+                <div class="project-meta">
+                    <span>PROTOTYPE</span>
+                    <h3>Interactive Prototype</h3>
+                </div>
+            </a>
+
+            <a href="https://www.figma.com/proto/jLMxXj8ZBhuK8NTHjX1S6f/Untitled?page-id=495%3A321&node-id=522-83&t=vd8B5b1XhAS3LO1u-1" target="_blank" class="project-card">
+                <div class="img-container">
+                    <img src="https://i.ibb.co/cSCCH2Ld/Screenshot-10.png" alt="Project 3">
+                </div>
+                <div class="project-meta">
+                    <span>MOBILE</span>
+                    <h3>Mobile UX Experience</h3>
+                </div>
+            </a>
+
+            <a href="https://www.figma.com/proto/mpRxXnAFabvMNQxlTZEwvw/Untitled?node-id=92-39&m=draw&scaling=scale-down&content-scaling=fixed&starting-point-node-id=92%3A26&page-id=0%3A1&t=OecKDgmIVdSjZDpl-1" target="_blank" class="project-card">
+                <div class="img-container">
+                    <img src="https://i.ibb.co/d0R9C8SW/Screenshot-12.png" alt="Project 4">
+                </div>
+                <div class="project-meta">
+                    <span>WEB PLATFORM</span>
+                    <h3>Web System Architecture</h3>
+                </div>
+            </a>
+
+            <a href="https://www.figma.com/proto/uiVHadbhl2CbMZSkvYe1AL/Untitled?page-id=43%3A2&node-id=1065-29&t=W7q1coKGYxpRf8j2-1" target="_blank" class="project-card">
+                <div class="img-container">
+                    <img src="https://i.ibb.co/V09NvtgL/Screenshot-13.png" alt="Project 5">
+                </div>
+                <div class="project-meta">
+                    <span>INTERFACE</span>
+                    <h3>Product Interface Design</h3>
+                </div>
+            </a>
+
+            <a href="https://www.figma.com/proto/q6CxJodpF9WHUzEql6k2Lw/A?node-id=219-2&p=f&m=draw&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&t=zplMnuIgcNOB9ZWl-1" target="_blank" class="project-card">
+                <div class="img-container">
+                    <img src="https://i.ibb.co/8g9zy5Bg/Screenshot-15.png" alt="Project 6">
+                </div>
+                <div class="project-meta">
+                    <span>INTERACTION</span>
+                    <h3>User Flow & Logic</h3>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-img">
+            <img src="https://i.ibb.co/hxjDnnT2/Whats-App-Image-2026-05-09-at-11-35-59-PM.jpg" alt="Preeti Yadav">
+        </div>
+        <div class="about-content">
+            <h2>Designing with Purpose.</h2>
+            <p>Hi, I'm Preeti. I blend my analytical background in Computer Science with a deep passion for visual aesthetics to create products that people love to use.</p>
+            <p>With hands-on internship experience in the industry, I understand how to balance business goals with user empathy. Whether I'm wireframing a complex user flow or polishing high-fidelity mockups, my focus is always on clarity, usability, and accessibility.</p>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-card">
+            <h2>Let's build something great.</h2>
+            <div class="btn-group">
+                <a href="mailto:preeti200431yadav@gmail.com" class="contact-btn">Email Me</a>
+                <a href="https://wa.me/919310002447" target="_blank" class="contact-btn">WhatsApp</a>
+                <a href="https://www.linkedin.com/in/preeti-yadav9310" target="_blank" class="contact-btn">LinkedIn</a>
+                <a href="https://www.behance.net/preetiyadav73" target="_blank" class="contact-btn">Behance</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const mesh = document.querySelector('.mesh-bg');
+        window.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth * 100;
+            const y = e.clientY / window.innerHeight * 100;
+            mesh.style.background = `
+                radial-gradient(at ${x}% ${y}%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(339,49%,30%,1) 0, transparent 50%)
+            `;
+            mesh.style.backgroundColor = "#ffffff";
+        });
+    </script>
+</body>
+</html>
